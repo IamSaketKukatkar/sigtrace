@@ -1,0 +1,81 @@
+{
+  "sigtrace": "0.1.0",
+  "endpoints": [
+    {
+      "method": "POST",
+      "host": "lab.local",
+      "path": "/api/v1/search",
+      "captures": 8,
+      "notes": [],
+      "fields": [
+        {
+          "location": "header",
+          "name": "content-type",
+          "kind": "constant",
+          "detail": "",
+          "sample": "application/json",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "user-agent",
+          "kind": "constant",
+          "detail": "",
+          "sample": "sigtrace-lab/0.1",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "x-ts",
+          "kind": "timestamp",
+          "detail": "ms since epoch, mean skew +0.0s from capture time (spread 0.0s)",
+          "sample": "1798113600000",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "x-sig",
+          "kind": "derived",
+          "detail": "hex(hmac-sha256[key=header:x-token](method '-' path '-' header:x-ts))",
+          "sample": "f3d4...<redacted 64 chars>",
+          "redacted": true,
+          "derivation": {
+            "recipe": "hex(hmac-sha256[key=header:x-token](method '-' path '-' header:x-ts))",
+            "confirmed": 8,
+            "total": 8,
+            "inputs": [
+              "method",
+              "path",
+              "header:x-ts"
+            ],
+            "key_source": "header:x-token"
+          }
+        },
+        {
+          "location": "header",
+          "name": "x-token",
+          "kind": "constant",
+          "detail": "",
+          "sample": "f28c...<redacted 32 chars>",
+          "redacted": true
+        },
+        {
+          "location": "body",
+          "name": "q",
+          "kind": "constant",
+          "detail": "",
+          "sample": "demo",
+          "redacted": false
+        },
+        {
+          "location": "body",
+          "name": "page",
+          "kind": "counter",
+          "detail": "increments by 1",
+          "sample": "1",
+          "redacted": false
+        }
+      ]
+    }
+  ]
+}

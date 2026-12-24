@@ -1,0 +1,14 @@
+sigtrace 0.1.0: 1 endpoint(s), 7 field(s), 1 derived construction(s) recovered
+
+POST lab.local/api/v1/search  (8 captures)
+
+  [derived    ] header:x-sig  hex(hmac-sha256[key=header:x-token](method '-' path '-' header:x-ts))
+               e.g. f3d4...<redacted 64 chars>
+  [timestamp  ] header:x-ts  ms since epoch, mean skew +0.0s from capture time (spread 0.0s)
+               e.g. 1798113600000
+  [counter    ] body:page  increments by 1
+               e.g. 1
+  [constant   ] body:q
+  [constant   ] header:content-type
+  [constant   ] header:user-agent
+  [constant   ] header:x-token

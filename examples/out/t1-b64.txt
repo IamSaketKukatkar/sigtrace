@@ -1,0 +1,14 @@
+sigtrace 0.1.0: 1 endpoint(s), 6 field(s), 0 derived construction(s) recovered
+
+POST lab.local/api/v1/search  (8 captures)
+
+  [timestamp  ] header:x-ts  ms since epoch, mean skew +0.0s from capture time (spread 0.0s)
+               e.g. 1798113600000
+  [counter    ] body:page  increments by 1
+               e.g. 1
+  [random     ] header:x-sig  base64, length 52, ~239 bits entropy; base64 -> split by '-' into 3: part1=random, part2=constant, part3=timestamp (ms since epoch, mean skew +0.0s from capture time (spread 0.0s))
+               e.g. MjY5...<redacted 52 chars>
+               decoded: base64 (39 bytes) -> 269e0d37f2a74de4-LEWCTMBS-1798113600000
+  [constant   ] body:q
+  [constant   ] header:content-type
+  [constant   ] header:user-agent

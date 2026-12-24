@@ -1,0 +1,68 @@
+{
+  "sigtrace": "0.1.0",
+  "endpoints": [
+    {
+      "method": "POST",
+      "host": "lab.local",
+      "path": "/api/v1/search",
+      "captures": 8,
+      "notes": [],
+      "fields": [
+        {
+          "location": "header",
+          "name": "content-type",
+          "kind": "constant",
+          "detail": "",
+          "sample": "application/json",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "user-agent",
+          "kind": "constant",
+          "detail": "",
+          "sample": "sigtrace-lab/0.1",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "x-ts",
+          "kind": "timestamp",
+          "detail": "ms since epoch, mean skew +0.0s from capture time (spread 0.0s)",
+          "sample": "1798113600000",
+          "redacted": false
+        },
+        {
+          "location": "header",
+          "name": "x-sig",
+          "kind": "random",
+          "detail": "base64, length 52, ~239 bits entropy; base64 -> split by '-' into 3: part1=random, part2=constant, part3=timestamp (ms since epoch, mean skew +0.0s from capture time (spread 0.0s))",
+          "sample": "MjY5...<redacted 52 chars>",
+          "redacted": true,
+          "decoded": {
+            "codec": "base64",
+            "detail": "39 bytes",
+            "inner": "269e0d37f2a74de4-LEWCTMBS-1798113600000",
+            "children": []
+          }
+        },
+        {
+          "location": "body",
+          "name": "q",
+          "kind": "constant",
+          "detail": "",
+          "sample": "demo",
+          "redacted": false
+        },
+        {
+          "location": "body",
+          "name": "page",
+          "kind": "counter",
+          "detail": "increments by 1",
+          "sample": "1",
+          "redacted": false
+        }
+      ]
+    }
+  ]
+}

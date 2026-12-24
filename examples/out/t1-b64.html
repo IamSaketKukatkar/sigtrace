@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>sigtrace report</title>
+<style>:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font: 15px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; margin: 0;
+       padding: 1.5rem; background: #0b0d12; color: #e6e9ef; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+.sub { color: #9aa4b2; margin: 0 0 1.5rem; }
+.ep { background: #141822; border: 1px solid #222838; border-radius: 10px;
+      padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.ep h2 { font-size: 1.05rem; margin: 0 0 .75rem; word-break: break-all; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #222838;
+         vertical-align: top; overflow-wrap: anywhere; }
+th { color: #9aa4b2; font-weight: 600; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.k { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: 12px;
+     font-weight: 600; }
+.k-derived { background: #16331f; color: #7ee29a; }
+.k-timestamp { background: #0f2a3a; color: #74c7ec; }
+.k-counter { background: #0f2a3a; color: #74c7ec; }
+.k-random { background: #3a2a0f; color: #f0c674; }
+.k-constant { background: #20242e; color: #9aa4b2; }
+.k-per-session { background: #2a1f3a; color: #c6a0f6; }
+.k-unknown { background: #3a1616; color: #f08a8a; }
+.note { color: #f0c674; font-size: 13px; }
+.recipe { color: #7ee29a; }
+.dec { color: #9aa4b2; font-size: 13px; }</style>
+</head>
+<body>
+<h1>sigtrace request-signature report</h1>
+<p class="sub">Generated 2026-12-24 13:51 UTC. Values are redacted unless produced with --raw.</p>
+<div class="ep"><h2>POST lab.local/api/v1/search <small>(8 captures)</small></h2><div class="tw"><table><thead><tr><th>kind</th><th>where</th><th>name</th><th>how it is built</th><th>example</th></tr></thead><tbody><tr><td><span class="k k-constant">constant</span></td><td>header</td><td><code>content-type</code></td><td></td><td><code>application/json</code></td></tr>
+<tr><td><span class="k k-constant">constant</span></td><td>header</td><td><code>user-agent</code></td><td></td><td><code>sigtrace-lab/0.1</code></td></tr>
+<tr><td><span class="k k-timestamp">timestamp</span></td><td>header</td><td><code>x-ts</code></td><td>ms since epoch, mean skew +0.0s from capture time (spread 0.0s)</td><td><code>1798113600000</code></td></tr>
+<tr><td><span class="k k-random">random</span></td><td>header</td><td><code>x-sig</code></td><td>base64, length 52, ~239 bits entropy; base64 -&gt; split by &#x27;-&#x27; into 3: part1=random, part2=constant, part3=timestamp (ms since epoch, mean skew +0.0s from capture time (spread 0.0s))<div class="dec" style="margin-left:0rem">↳ base64 (39 bytes): <code>269e0d37f2a74de4-LEWCTMBS-1798113600000</code></div></td><td><code>MjY5...&lt;redacted 52 chars&gt;</code></td></tr>
+<tr><td><span class="k k-constant">constant</span></td><td>body</td><td><code>q</code></td><td></td><td><code>demo</code></td></tr>
+<tr><td><span class="k k-counter">counter</span></td><td>body</td><td><code>page</code></td><td>increments by 1</td><td><code>1</code></td></tr></tbody></table></div></div>
+</body>
+</html>
