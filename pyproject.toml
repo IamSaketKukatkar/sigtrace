@@ -36,7 +36,9 @@ packages = ["sigtrace", "sigtrace.reports"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["examples"]
+# Exclude examples (generated) and Markdown (ruff would reformat the real
+# command output we deliberately paste verbatim in the README).
+extend-exclude = ["examples", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S"]

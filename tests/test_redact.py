@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import json
 
-from sigtrace.redact import REDACTED, looks_secret, redact_har, redact_value
 from conftest import entry, minimal_har
+
+from sigtrace.redact import REDACTED, looks_secret, redact_har, redact_value
 
 
 def test_looks_secret_names():

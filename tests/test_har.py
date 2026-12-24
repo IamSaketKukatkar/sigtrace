@@ -4,9 +4,9 @@ import base64
 import json
 
 import pytest
+from conftest import entry, minimal_har
 
 from sigtrace.har import HarError, load_captures
-from conftest import entry, minimal_har
 
 
 def _write(tmp_path, data, name="t.har"):

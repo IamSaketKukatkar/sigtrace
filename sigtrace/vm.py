@@ -147,7 +147,7 @@ def emulate(program: Program, inputs: dict[str, str], *, max_steps: int = MAX_ST
         elif op == "MD5":
             # MD5 is a construction primitive a signer may use, not a security
             # control here, so weak-hash warnings do not apply.
-            push(hashlib.md5(_as_bytes(pop()), usedforsecurity=False).digest())  # noqa: S324
+            push(hashlib.md5(_as_bytes(pop()), usedforsecurity=False).digest())
         elif op == "HEX":
             push(_as_bytes(pop()).hex().encode())
         elif op == "B64":
