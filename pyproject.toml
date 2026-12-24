@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigtrace"
+version = "0.1.0"
+description = "Work out how a request signature is built from several captures: what is constant, what changes, and how the changing parts are computed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["har", "reverse-engineering", "api", "signature", "hmac", "security", "ctf"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Debuggers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+sigtrace = "sigtrace.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/IamSaketKukatkar/sigtrace"
+
+[tool.setuptools]
+packages = ["sigtrace", "sigtrace.reports"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["E501", "S101"]  # line length handled by formatter; asserts are fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
