@@ -95,3 +95,11 @@ def test_fail_on_unknown_gate(tmp_path, capsys):
 
 def test_gate_passes_when_explained(tmp_path):
     assert main(["analyze", _har(tmp_path, "t3-hmac"), "--fail-on-unknown", "--json", "-"]) == 0
+
+
+@pytest.mark.parametrize("port", ["99999", "-1", "abc"])
+def test_lab_serve_rejects_a_bad_port(port, capsys):
+    with pytest.raises(SystemExit) as e:
+        main(["lab", "serve", "--port", port])
+    assert e.value.code == 2
+    assert "port" in capsys.readouterr().err

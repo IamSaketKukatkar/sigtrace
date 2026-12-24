@@ -56,6 +56,16 @@ def _write_output(path: str, text: str) -> None:
         raise
 
 
+def _port(value: str) -> int:
+    try:
+        port = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a port number: {value!r}") from None
+    if not 0 <= port <= 65535:
+        raise argparse.ArgumentTypeError("port must be between 0 and 65535")
+    return port
+
+
 def _positive_int(value: str) -> int:
     try:
         n = int(value)
@@ -286,7 +296,7 @@ def build_parser() -> argparse.ArgumentParser:
     labsub = lab.add_subparsers(dest="labcommand", required=True)
     ls = labsub.add_parser("serve", help="run the loopback lab server")
     ls.add_argument("--tier", choices=list(_tiers()), default="t1-b64")
-    ls.add_argument("--port", type=int, default=0, help="port (0 = pick a free one)")
+    ls.add_argument("--port", type=_port, default=0, help="port (0 = pick a free one)")
     ls.add_argument("--seed", type=int, default=1)
     ls.set_defaults(func=cmd_lab_serve)
     lc = labsub.add_parser("capture", help="drive the lab and write a HAR")
